@@ -12,8 +12,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#131015);--ink:light-dark(#17120f,#f4efe9);--mut:light-dark(#6b625b,#a9a0a8);--card:light-dark(#f6f2ee,#1e1a20);--line:light-dark(#e6dfd8,#322d35);--hot:#ff4d1c;--hotd:light-dark(#d93a0e,#ff7a52);--pro:light-dark(#1f45ff,#8096ff);--ok:light-dark(#0f8a4a,#4fd18b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -101,13 +102,43 @@ details{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:1
 @media(max-width:420px){.tgt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.sum{grid-template-columns:120px minmax(0,1fr)}.ring,.ring svg{width:120px;height:120px}.ring b{font-size:28px}.steps li{grid-template-columns:minmax(0,1fr) auto}.steps .tm{grid-column:1/-1}}
 @media(prefers-reduced-motion:no-preference){.bar i,.ring circle{transition:all .35s}}
+
+/* sporty dark theme */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d10;--card:#171a20;--card2:#0f1216;--line:#272c35;--ink:#f1f3f6;--mut:#8b94a3;--hot:#ff6a1a;--hotd:#ff8a4a;--pro:#3ea6ff;--ok:#3ddc84;--acc:#1e9bff}
+body{font-family:Barlow,system-ui,sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}h2{font-size:22px;margin:26px 0 10px}
+header{background:var(--bg);color:var(--ink);padding:12px 0 6px}
+.nav button{background:var(--card);color:var(--ink)}
+.sum{background:var(--card);border-radius:20px;padding:16px}
+.ring circle{stroke:#262b33}.ring #ringc{stroke:var(--hot)}
+.bar{background:#262b33;height:10px}#kbar{background:var(--hot)}#pbar{background:var(--pro)}
+.hint{background:var(--card2);color:var(--ink)}
+.sync{color:var(--mut)}
+.pri,.addbig{background:var(--acc);color:#fff}
+.addbig{box-shadow:0 8px 24px rgba(30,155,255,.35)}
+input,select,textarea{background:var(--card2);border-color:var(--line)}
+.band{background:var(--bg);color:var(--ink);padding:20px 0 4px}.band h1{font-size:30px}.band p{color:var(--mut)}
+.meal{background:var(--card);border-radius:16px;padding:12px 14px;margin-top:12px}.meal .hd{border-bottom:1px solid var(--line);padding-bottom:8px}.meal .it:last-child{border-bottom:0}
+.wt,.card,.kpi,.steps li{background:var(--card)}
+.tabs{background:#101318;border-top-color:var(--line)}.tabs a.on{color:var(--acc)}
+.chips button.on,.seg button.on,.qty button.on{background:var(--acc);color:#fff}
+.chips button,.seg button,.qty button{background:var(--card2)}
+.panel{background:#12151a}
+.tgt div{background:var(--card2)}
+.kpi .v{color:var(--ink)}.kpi .t{color:var(--mut);font-weight:600}
+.steps .tm{color:var(--hot)}
+.verdict.ok{background:#127a49}
+.acct{min-width:44px;border-radius:22px;background:var(--card);color:var(--ink);font-weight:700}
+.welcome{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px}.welcome.open{display:flex}
+.welcome .box{max-width:420px;width:100%;display:grid;gap:12px;text-align:center}.welcome h1{font-size:34px}.welcome p{color:var(--mut);margin:0}
+.welcome button{width:100%;min-height:50px;font-size:17px}
 </style>
 </head>
 <body>
 
 <section data-v="today">
 <header><div class="wrap">
- <div class="nav"><button id="prev" aria-label="Previous day">‹</button><h1 id="dlabel">Today</h1><button id="next" aria-label="Next day">›</button></div>
+ <div class="nav"><button id="prev" aria-label="Previous day">‹</button><h1 id="dlabel">Today</h1><button id="next" aria-label="Next day">›</button><span id="acctSlot"></span></div>
  <div class="sum">
   <div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.25)" stroke-width="14" fill="none"/><circle id="ringc" cx="75" cy="75" r="64" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/></svg><div><b id="kc">0</b><small id="kct">of 3000 kcal</small></div></div>
   <div>
@@ -126,6 +157,7 @@ details{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:1
   <div class="card"><div class="ctr"><button id="waM" aria-label="One less glass of water">−</button><div style="text-align:center"><b id="waC" style="font-size:22px">0</b><div class="note">glasses of water</div></div><button id="waP" aria-label="One more glass of water">+</button></div></div>
   <button class="card tog" id="gymT">Gym today?<br><span class="note" id="gymS">Tap if you trained</span></button>
  </div>
+ <div class="wt"><label for="actIn">Active calories from your watch<br><span class="note">Optional. From Garmin Connect or any fitness watch</span></label><input id="actIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 650"></div>
  <div id="copyY"></div>
  <div id="recent"></div>
 </div>
@@ -194,6 +226,12 @@ details{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:1
   <div id="mlist"></div>
   <div class="row" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;margin-top:8px"><input id="mD" type="date" aria-label="Goal date"><input id="mL" placeholder="Label, e.g. Mid-semester" aria-label="Goal label"><button id="mAdd">Add</button></div>
  </div>
+ <details><summary>Garmin and other watches</summary>
+  <p class="note">Garmin only lets approved companies connect apps directly, so there are two simple ways to bring your watch data in:</p>
+  <p class="note"><b>1. Daily:</b> type the <b>active calories</b> from your watch into the box on the Today tab. That day's “what you burn” then uses your watch instead of the estimate.</p>
+  <p class="note"><b>2. Workouts in bulk:</b> on the Garmin Connect website open <b>Activities → All Activities</b>, tap <b>Export CSV</b>, then upload that file here. Each day's workout calories are added and the day is marked as a gym day.</p>
+  <label class="btnlike">Upload Garmin CSV<input type="file" id="gmFile" accept=".csv,text/csv" hidden></label> <span class="note" id="gmMsg"></span>
+ </details>
  <details><summary>Photo recognition (optional)</summary><p class="note">To estimate food from photos (and read photos of gym programs), paste an Anthropic API key from console.anthropic.com. Each photo costs a few US cents, billed to that key's account. The key stays only on this phone and is never put in backups. Without a key, use the plate picker under the photo.</p><input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="API key"><div class="row" style="margin-top:8px"><button id="keySave">Save key</button><button class="ghost" id="keyDel">Remove</button><span class="note" id="keyMsg"></span></div></details>
  <details><summary>Back up or move your data</summary>
   <p class="note">Your log is saved inside this browser on this phone. It stays as long as you keep opening it in the same browser and don't clear its browsing data. Download a backup every week or so, just in case.</p>
@@ -288,6 +326,8 @@ details{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:1
   </div>
  </div>
 </div>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Welcome"><div class="box"><svg viewBox="0 0 150 150" width="96" height="96" style="margin:0 auto"><circle cx="75" cy="75" r="60" stroke="#262b33" stroke-width="16" fill="none"/><path d="M75 15a60 60 0 1 1-60 60" stroke="#ff6a1a" stroke-width="16" fill="none" stroke-linecap="round"/></svg><h1>Meal tracker</h1><p>Log your meals, calories, protein and weight. Sign in to keep your log in your own account, on any phone.</p><div id="welBox"></div><button class="ghost" id="welGuest">Continue without an account</button><p class="note">Without an account your log stays on this phone only.</p></div></div>
+<div class="sheet" id="acct" role="dialog" aria-modal="true" aria-label="Account"><div class="panel"><div class="top"><span></span><button class="ghost" id="acClose">Close</button></div><div id="acctBox"></div></div></div>
 <div class="toast" id="toast"><span id="toastT"></span><button id="toastU">Undo</button></div>
 
 <script>
@@ -428,7 +468,7 @@ const DEF={kcal:3000,protein:130,miles:[{d:'2027-01-05',l:'First check-in'},{d:'
 let S={days:{},settings:JSON.parse(JSON.stringify(DEF))};
 let day=ymd(new Date()), meal=MEALS[0], mode='ai', cat='All', rf='All', picked=null, qty=1, DB=null;
 
-const LS='bulkTracker.v1';
+let LS='bulkTracker.v1';
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&j.days){S=j;S.settings=Object.assign({},DEF,S.settings||{})}}catch(e){}
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 
@@ -446,7 +486,7 @@ function save(path,obj){lsSave();if(!DB)return;pend[path]=JSON.parse(JSON.string
 const getDay=d=>S.days[d]||(S.days[d]={date:d,meals:[],weight:null});
 const saveDay=d=>save('log/'+d,getDay(d));
 const saveSet=()=>save('settings/main',S.settings);
-const hasData=d=>d&&((d.meals&&d.meals.length)||d.weight||d.water||d.gym);
+const hasData=d=>d&&((d.meals&&d.meals.length)||d.weight||d.water||d.gym||d.active||d.garmin);
 
 setSync('Saved on this phone');
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -472,10 +512,11 @@ function renderToday(){
     (its.length?its.map(x=>`<div class="it"><div class="n">${esc(x.name)}${x.qty&&x.qty!=1?` <span class="note">×${esc(x.qty)}</span>`:''}</div><div class="v"><b>${fmt(x.kcal)}</b> kcal<br>${fmt(x.p)} g</div><button data-del="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">×</button></div>`).join(''):`<div class="empty">Nothing yet</div>`)+'</div>'}).join('');
   if(document.activeElement!==$('wIn'))$('wIn').value=d.weight??'';
   $('waC').textContent=d.water||0;
+  if(document.activeElement!==$('actIn'))$('actIn').value=d.active??'';
   $('gymT').classList.toggle('on',!!d.gym);$('gymS').textContent=d.gym?'Trained ✓':'Tap if you trained';
   const yd=S.days[addD(day,-1)];
   $('copyY').innerHTML=!d.meals.length&&yd&&yd.meals&&yd.meals.length?`<button class="ghost" id="copyYb" style="width:100%;margin-top:12px">Same as yesterday? Copy its ${yd.meals.length} items (${fmt(tot(yd).k)} kcal)</button>`:'';
-  {const m=maint().m,sur=t.k-m;if(d.meals.length)$('hint').textContent+=` So far ${sur>=0?'+':'−'}${fmt(Math.abs(sur))} kcal vs. what you burn (≈ ${sur>=0?'+':'−'}${(Math.abs(sur)/7700).toFixed(2)} kg).`}
+  {const m=burnFor(day),sur=t.k-m;if(d.meals.length)$('hint').textContent+=` So far ${sur>=0?'+':'−'}${fmt(Math.abs(sur))} kcal vs. what you burn (≈ ${sur>=0?'+':'−'}${(Math.abs(sur)/7700).toFixed(2)} kg).`}
   // recent
   const seen=new Set(),rec=[];
   for(const k of Object.keys(S.days).sort().reverse())for(const m of [...(S.days[k].meals||[])].reverse()){const key=m.name+'|'+m.kcal;if(!seen.has(key)){seen.add(key);rec.push(m)}if(rec.length>=8)break}
@@ -490,6 +531,7 @@ $('meals').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const
   const [it]=d.meals.splice(i,1);saveDay(day);renderAll();last={d:day,it,i,type:'del'};toast(`Removed ${it.name}`)};
 let tt;function toast(s,u=true){$('toastT').textContent=s;$('toastU').style.display=u?'':'none';$('toast').classList.add('open');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('open'),4500)}
 $('toastU').onclick=()=>{if(!last)return;const d=getDay(last.d);if(last.type==='add')d.meals=d.meals.filter(x=>x.id!==last.id);else d.meals.splice(last.i,0,last.it);saveDay(last.d);last=null;$('toast').classList.remove('open');renderAll()};
+$('actIn').onchange=()=>{const v=num($('actIn').value),d=getDay(day);d.active=isFinite(v)&&v>=0&&v<6000?Math.round(v):null;saveDay(day);renderAll();if(d.active!=null)toast('Watch calories saved',false)};
 $('waP').onclick=()=>{const d=getDay(day);d.water=(d.water||0)+1;saveDay(day);renderToday()};
 $('waM').onclick=()=>{const d=getDay(day);d.water=Math.max(0,(d.water||0)-1);saveDay(day);renderToday()};
 $('gymT').onclick=()=>{const d=getDay(day);d.gym=!d.gym;saveDay(day);renderToday()};
@@ -762,7 +804,7 @@ function drawK(){const svg=$('kchart'),W=svg.clientWidth||320,H=200,st=S.setting
   const mx=Math.max(st.kcal*1.2,...vals),T=10,B=22,bw=(W-8)/14,Y=v=>T+(1-v/mx)*(H-T-B);
   let g=ds.map((d,i)=>{const v=vals[i];return `<rect x="${4+i*bw+2}" y="${Y(v)}" width="${bw-4}" height="${H-B-Y(v)}" rx="3" fill="${v>=st.kcal?'#ff4d1c':'#ff4d1c'}" opacity="${v>=st.kcal?1:.45}"/>`+(i%2===1||W>480?`<text x="${4+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${pd(d).getDate()}</text>`:'')}).join('');
   g+=`<line x1="0" x2="${W}" y1="${Y(st.kcal)}" y2="${Y(st.kcal)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><text x="${W-4}" y="${Y(st.kcal)-5}" text-anchor="end" font-size="12" fill="currentColor">Target ${fmt(st.kcal)}</text>`;
-  {const mm=maint().m;if(mm<mx)g+=`<line x1="0" x2="${W}" y1="${Y(mm)}" y2="${Y(mm)}" stroke="#1f45ff" stroke-dasharray="2 4" opacity=".8"/><text x="4" y="${Y(mm)+14}" font-size="12" fill="#1f45ff">What you burn ${fmt(mm)}</text>`}
+  {const mm=maint().m;if(mm<mx)g+=`<line x1="0" x2="${W}" y1="${Y(mm)}" y2="${Y(mm)}" stroke="#3ea6ff" stroke-dasharray="2 4" opacity=".8"/><text x="4" y="${Y(mm)+14}" font-size="12" fill="#3ea6ff">What you burn ${fmt(mm)}</text>`}
   svg.innerHTML=g}
 const ro=new ResizeObserver(()=>{if(cur==='progress'){drawW();drawK()}});ro.observe($('wchart'));
 $('sK').onchange=()=>{const v=Math.round(num($('sK').value));if(v>=1200&&v<=6000){S.settings.kcal=v;saveSet();renderAll()}};
@@ -782,6 +824,17 @@ function curW(){const today=ymd(new Date());const ws=Object.keys(S.days).filter(
 function G(){return Object.assign({sex:'m',age:20,h:174,act:2,w:null,gw:null,gd:'2027-02-06',days:4,mins:60,cardio:0,prog:''},S.settings.goal||{})}
 function bodyW(){const g=G();return curW()??g.w??63}
 function maint(){const g=G(),w=bodyW();const bmr=10*w+6.25*g.h-5*g.age+(g.sex==='f'?-161:5);const neat=[1.4,1.3,1.45,1.6][g.act]||1.45;const ex=(g.days*g.mins*5+g.cardio*7)*3.5*w/200/7;return {bmr,m:bmr*neat+ex,ex}}
+function burnFor(ds){const d=S.days[ds],mt=maint();if(!d)return mt.m;
+  if(d.active!=null)return mt.bmr*1.0+d.active; // watch total = resting + active
+  if(d.garmin){const g=G();return mt.m-(g.days*g.mins*5+g.cardio*7)*3.5*bodyW()/200/7+d.garmin}
+  return mt.m}
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(Boolean))}
+function importGarmin(text){const rows=parseCSV(text);if(rows.length<2)return 0;const h=rows[0].map(x=>x.trim().toLowerCase());
+  const iD=h.findIndex(x=>x==='date'||x==='start time'||x==='begin timestamp'),iC=h.findIndex(x=>x==='calories'||x==='active calories'),iT=h.findIndex(x=>x==='title'||x==='activity type');
+  if(iD<0||iC<0)return -1;const per={};
+  for(const r of rows.slice(1)){const m=String(r[iD]||'').match(/(\d{4})-(\d{2})-(\d{2})/)||String(r[iD]||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(!m)continue;
+    const k=m[1].length===4?`${m[1]}-${m[2]}-${m[3]}`:`${m[3]}-${pad(m[1])}-${pad(m[2])}`;const c=num(String(r[iC]).replace(/,/g,''));if(!isFinite(c))continue;per[k]=(per[k]||0)+c}
+  let n=0;for(const k in per){const d=getDay(k);d.garmin=Math.round(per[k]);d.gym=true;saveDay(k);n++}return n}
 function goalPlan(){const g=G(),w=bodyW(),mt=maint(),today=ymd(new Date());
   const base={g,w,...mt};
   if(!g.gw||!g.gd)return {...base,none:true};
@@ -867,14 +920,14 @@ $('gAI').onclick=async()=>{if(!progAI)return;const t=$('gProg').value.trim();if(
   $('gAI').disabled=false};
 
 // ---- stats ----
-function renderStats(cw){const st=S.settings,today=ymd(new Date()),mt=maint().m;
+function renderStats(cw){const st=S.settings,today=ymd(new Date()),mt=maint().m,bf=burnFor;
   const d7=[...Array(7)].map((_,i)=>addD(today,-i)),logged=d7.filter(d=>S.days[d]&&S.days[d].meals&&S.days[d].meals.length);
-  const t0=tot(getDay(today)),sur0=t0.k-mt;
+  const t0=tot(getDay(today)),sur0=t0.k-bf(today);
   const a7k=avg(logged.map(d=>tot(S.days[d]).k)),a7p=avg(logged.map(d=>tot(S.days[d]).p));
   const hit=logged.filter(d=>tot(S.days[d]).k>=st.kcal*.95).length;
-  const wkSur=logged.reduce((a,d)=>a+tot(S.days[d]).k-mt,0);
+  const wkSur=logged.reduce((a,d)=>a+tot(S.days[d]).k-bf(d),0);
   const all=Object.keys(S.days).filter(d=>S.days[d].meals&&S.days[d].meals.length).sort();
-  const allSur=all.reduce((a,d)=>a+tot(S.days[d]).k-mt,0);
+  const allSur=all.reduce((a,d)=>a+tot(S.days[d]).k-bf(d),0);
   const ws=Object.keys(S.days).filter(k=>S.days[k].weight).sort();
   const actual=ws.length>1?cw-S.days[ws[0]].weight:null;
   let streak=0;for(let d=today;S.days[d]&&S.days[d].meals&&S.days[d].meals.length;d=addD(d,-1))streak++;
@@ -885,8 +938,8 @@ function renderStats(cw){const st=S.settings,today=ymd(new Date()),mt=maint().m;
   const K=(t,v,s)=>`<div class="kpi"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   $('kpis').innerHTML=[
     K('Eaten today',fmt(t0.k)+' kcal',`≈ <span class="kg">${(t0.k/KPK).toFixed(2)} kg</span> worth · target ${fmt(st.kcal)}`),
-    K('Today vs. what you burn',(sur0>=0?'+':'−')+fmt(Math.abs(sur0)),`kcal ≈ <span class="kg">${kgs(sur0)}</span> · you burn ~${fmt(mt)}`),
-    K('7-day average',a7k!=null?fmt(a7k)+' kcal':'—',a7k!=null?`≈ <span class="kg">${kgs(a7k-mt)}</span> a day vs. burn · target hit ${hit} of ${logged.length} days`:'Log meals to see this'),
+    K('Today vs. what you burn',(sur0>=0?'+':'−')+fmt(Math.abs(sur0)),`kcal ≈ <span class="kg">${kgs(sur0)}</span> · you burn ~${fmt(bf(today))}${S.days[today]&&(S.days[today].active!=null||S.days[today].garmin)?' (from your watch)':''}`),
+    K('7-day average',a7k!=null?fmt(a7k)+' kcal':'—',a7k!=null?`≈ <span class="kg">${kgs(logged.reduce((a,d)=>a+tot(S.days[d]).k-bf(d),0)/logged.length)}</span> a day vs. burn · target hit ${hit} of ${logged.length} days`:'Log meals to see this'),
     K('Protein, 7-day average',a7p!=null?Math.round(a7p)+' g':'—',a7p!=null?`${(a7p/bodyW()).toFixed(1)} g per kg of body weight (aim for ${(st.protein/bodyW()).toFixed(1)})`:'Log meals to see this'),
     K('This week\'s extra food',(wkSur>=0?'+':'−')+fmt(Math.abs(wkSur))+' kcal',`should add about <span class="kg">${kgs(wkSur)}</span>`),
     K('Since you started',(allSur>=0?'+':'−')+fmt(Math.abs(allSur))+' kcal',`expected <span class="kg">${kgs(allSur)}</span>${actual!=null?` · scale says ${(actual>=0?'+':'−')+Math.abs(actual).toFixed(1)} kg`:''}`),
@@ -894,7 +947,7 @@ function renderStats(cw){const st=S.settings,today=ymd(new Date()),mt=maint().m;
     K('Habits',`${streak} day${streak===1?'':'s'}`,`logging streak · gym ${gym}× this week${water?` · ${water.toFixed(1)} glasses of water a day`:''}`)
   ].join('');
   const days=[...Array(14)].map((_,i)=>addD(today,-i)).filter(d=>hasData(S.days[d]));
-  $('dtab').innerHTML=days.map(d=>{const x=S.days[d],t=tot(x),has=x.meals&&x.meals.length,s=t.k-mt;
+  $('dtab').innerHTML=days.map(d=>{const x=S.days[d],t=tot(x),has=x.meals&&x.meals.length,s=t.k-bf(d);
     return `<tr><td>${d===today?'Today':pd(d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}${x.gym?' · gym':''}</td><td>${has?`${fmt(t.k)}<br><span class="note">≈ ${(t.k/KPK).toFixed(2)} kg</span>`:'—'}</td><td>${has?`${s>=0?'+':'−'}${fmt(Math.abs(s))}<br><span class="kg">${kgs(s)}</span>`:'—'}</td><td>${has?fmt(t.p)+' g':'—'}</td><td>${x.weight?x.weight.toFixed(1):'—'}</td></tr>`}).join('')||'<tr><td colspan="5" class="note">Nothing logged in the last 14 days.</td></tr>';
   const bm=MEALS.map(m=>[m,logged.reduce((a,d)=>a+tot({meals:S.days[d].meals.filter(x=>x.meal===m)}).k,0)]),bt=bm.reduce((a,x)=>a+x[1],0)||1;
   $('bymeal').innerHTML=bm.map(([m,k])=>`<div class="hbar"><span>${m}</span><i style="width:${k/bt*100}%"></i><span>${Math.round(k/bt*100)}%</span></div>`).join('')}
@@ -951,6 +1004,66 @@ $('pbGo').onclick=()=>{const parts=PBF.map(([l,k,c],i)=>pb.v[i]?(c?pb.v[i]+' '+k
  $('keyDel').onclick=()=>{try{localStorage.removeItem(KEYLS)}catch(e){}km();renderAll()};}
 
 
+$('gmFile').onchange=async()=>{const f=$('gmFile').files[0];$('gmFile').value='';if(!f)return;const n=importGarmin(await f.text());
+  $('gmMsg').textContent=n>0?`Added workout calories for ${n} day${n>1?'s':''}.`:n<0?'That file doesn\'t have Date and Calories columns. Use Export CSV on the Activities page.':'No activities found in that file.';renderAll()};
+// ---- accounts: Google / email sign-in with Firebase (web app only) ----
+let initCloud=()=>{};
+{const GUEST='bulkTracker.v1',MODE='bulkTracker.mode';
+ let F=null,auth=null,fs=null,unsubs=[],user=null;
+ const cfg=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey?window.FIREBASE_CONFIG:null;
+ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ function loadLocal(key){try{const j=JSON.parse(lsGet(key)||'null');if(j&&j.days)return {days:j.days,settings:Object.assign({},DEF,j.settings||{})}}catch(e){}return {days:{},settings:JSON.parse(JSON.stringify(DEF))}}
+ const guestDays=()=>Object.keys(loadLocal(GUEST).days).filter(k=>hasData(loadLocal(GUEST).days[k])).length;
+ function renderAcct(){const slot=$('acctSlot');if(!cfg){slot.innerHTML='';return}
+   slot.innerHTML=`<button class="acct" id="acctB" aria-label="Account">${user?esc((user.email||'?')[0].toUpperCase()):'Sign in'}</button>`;
+   $('acctB').onclick=openAcct}
+ function openAcct(){const b=$('acctBox');
+   if(user){const g=guestDays();b.innerHTML=`<h3>Your account</h3><p class="note">Signed in as <b>${esc(user.email||'')}</b>. Your log is saved to this account and shows up on any phone where you sign in.</p>`+
+     (g?`<button class="ghost" id="acMove" style="width:100%">Copy this phone's old log (${g} days) into this account</button><p class="note">Only do this if that log is yours.</p>`:'')+
+     `<button class="ghost" id="acOut" style="width:100%;margin-top:8px">Sign out</button>`}
+   else b.innerHTML=`<h3>Sign in</h3><p class="note">Sign in so your log is saved to your own account and nobody else's.</p>`+signInHTML();
+   $('acct').classList.add('open');wireSignIn(b);
+   const mv=$('acMove');if(mv)mv.onclick=()=>{const g=loadLocal(GUEST);let n=0;for(const id in g.days)if(hasData(g.days[id])&&!hasData(S.days[id])){S.days[id]=g.days[id];saveDay(id);n++}
+     if(!S.settings.goal&&g.settings.goal){S.settings.goal=g.settings.goal;saveSet()}lsSet(GUEST,JSON.stringify({days:{},settings:g.settings}));closeAcct();renderAll();toast(`Copied ${n} days into your account`,false)};
+   const so=$('acOut');if(so)so.onclick=async()=>{await F.signOut(auth);closeAcct()}}
+ const closeAcct=()=>$('acct').classList.remove('open');
+ const signInHTML=()=>`<button class="pri" data-si="google" style="width:100%">Sign in with Google</button>
+   <details style="margin-top:8px"><summary>Use email and password instead</summary><input type="email" data-si="em" placeholder="Email" autocomplete="email" style="margin-top:8px"><input type="password" data-si="pw" placeholder="Password (6+ characters)" autocomplete="current-password" style="margin-top:8px">
+   <div class="row" style="margin-top:8px"><button data-si="in">Sign in</button><button class="ghost" data-si="up">Create account</button><button class="ghost" data-si="reset">Forgot password</button></div></details>
+   <p class="note" data-si="msg"></p>`;
+ function wireSignIn(box){const q=k=>box.querySelector(`[data-si="${k}"]`),msg=t=>{const m=q('msg');if(m)m.textContent=t};
+   const err=e=>{const c=e&&e.code||'';msg(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'?'Email or password is wrong.':c==='auth/email-already-in-use'?'That email already has an account. Tap Sign in.':c==='auth/weak-password'?'Use at least 6 characters.':c==='auth/invalid-email'?'That email doesn\'t look right.':c==='auth/unauthorized-domain'?'This website isn\'t allowed in the Firebase settings yet (Authorized domains).':c==='auth/popup-closed-by-user'?'':'Sign-in failed'+(c?' ('+c+')':'')+'. Try email and password instead.')};
+   const g=q('google');if(!g)return;
+   g.onclick=async()=>{if(!F){msg('Still loading, try again in a moment.');return}msg('Opening Google…');const p=new F.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+     try{await F.signInWithPopup(auth,p);msg('')}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request','auth/web-storage-unsupported'].includes(e.code)){try{await F.signInWithRedirect(auth,p)}catch(e2){err(e2)}}else err(e)}};
+   const em=()=>q('em').value.trim(),pw=()=>q('pw').value;
+   q('in').onclick=async()=>{try{msg('Signing in…');await F.signInWithEmailAndPassword(auth,em(),pw());msg('')}catch(e){err(e)}};
+   q('up').onclick=async()=>{try{msg('Creating your account…');await F.createUserWithEmailAndPassword(auth,em(),pw());msg('')}catch(e){err(e)}};
+   q('reset').onclick=async()=>{if(!em()){msg('Type your email first.');return}try{await F.sendPasswordResetEmail(auth,em());msg('Check your email for a reset link.')}catch(e){err(e)}}}
+ function showWelcome(){const w=$('welcome');$('welBox').innerHTML=signInHTML();wireSignIn($('welBox'));w.classList.add('open')}
+ function switchTo(u){unsubs.forEach(f=>{try{f()}catch(e){}});unsubs=[];user=u;
+   if(!u){DB=null;LS=GUEST;S=loadLocal(GUEST);setSync('Saved on this phone only');renderAcct();renderAll();if(lsGet(MODE)!=='guest')showWelcome();return}
+   $('welcome').classList.remove('open');$('welBox').innerHTML='';closeAcct();
+   LS=GUEST+'.'+u.uid;S=loadLocal(LS);const root=['users',u.uid];
+   DB={doc:path=>({set:o=>F.setDoc(F.doc(fs,...root,...path.split('/')),o)})};
+   setSync('Syncing…');renderAcct();renderAll();let first=true;
+   unsubs.push(F.onSnapshot(F.collection(fs,...root,'log'),snap=>{const seen=new Set();
+     for(const d of snap.docs){const v=JSON.parse(JSON.stringify(d.data()));const id=v.date||d.id;seen.add(id);if(pend['log/'+id]||busy['log/'+id])continue;S.days[id]=v}
+     if(!snap.metadata.fromCache){setSync('Synced to '+(u.email||'your account'));if(first){first=false;for(const id in S.days)if(!seen.has(id)&&hasData(S.days[id]))saveDay(id);if(!snap.docs.length&&guestDays())setTimeout(openAcct,400)}}
+     lsSave();renderAll()},e=>setSync('Couldn\'t sync ('+(e.code||'error')+'). Saved on this phone.')));
+   unsubs.push(F.onSnapshot(F.doc(fs,...root,'settings','main'),snap=>{if(pend['settings/main']||busy['settings/main'])return;
+     if(snap.exists()){S.settings=Object.assign({},DEF,JSON.parse(JSON.stringify(snap.data())));lsSave();renderAll()}else if(!snap.metadata.fromCache)saveSet()},()=>{}))}
+ initCloud=()=>{renderAcct();if(!cfg)return;
+   $('welGuest').onclick=()=>{lsSet(MODE,'guest');$('welcome').classList.remove('open');$('welBox').innerHTML=''};
+   $('acct').onclick=e=>{if(e.target===$('acct'))closeAcct()};$('acClose').onclick=closeAcct;
+   setSync('Loading…');
+   const sc=document.createElement('script');sc.src='firebase.js';sc.onerror=()=>setSync('Offline. Saved on this phone, will sync later.');
+   sc.onload=()=>{F=window.FB;try{const app=F.initializeApp(cfg);
+       auth=F.initializeAuth(app,{persistence:[F.indexedDBLocalPersistence,F.browserLocalPersistence],popupRedirectResolver:F.browserPopupRedirectResolver});
+       fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentSingleTabManager()})});
+       F.getRedirectResult(auth).catch(()=>{});F.onAuthStateChanged(auth,switchTo)}catch(e){setSync('Sign-in isn\'t set up correctly ('+(e.code||e.message)+').')}};
+   document.head.appendChild(sc)};}
+
 // ---- routing ----
 let cur='today';
 function route(){const h=location.hash.slice(1);cur=['today','plan','recipes','progress','goal'].includes(h)?h:'today';
@@ -960,7 +1073,7 @@ function route(){const h=location.hash.slice(1);cur=['today','plan','recipes','p
 function renderAll(){renderToday();if(cur==='plan')renderPlan();if(cur==='recipes')renderRecipes();if(cur==='progress')renderProgress();if(cur==='goal')renderGoal()}
 addEventListener('hashchange',route);
 setInterval(()=>{const t=ymd(new Date());if(window._lastToday&&window._lastToday!==t&&day===window._lastToday){day=t;renderAll()}window._lastToday=t},60000);
-route();
+route();initCloud();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
